@@ -47,5 +47,102 @@ h2{color:#087dce}
 
 <p><a href="biology.html">← Biology के Chapters पर वापस जाएँ</a></p>
 
+<div class="box">
+<h2>Chapter 1 – NEET Practice Test</h2>
+<p>जीव जगत | कुल प्रश्न: 10 | प्रत्येक प्रश्न: 1 अंक</p>
+
+<form id="chapterTest">
+
+<p>1. जीवों में वृद्धि मुख्यतः किसके कारण होती है?</p>
+<label><input type="radio" name="q1" value="a"> केवल कोशिका विभाजन</label><br>
+<label><input type="radio" name="q1" value="b"> कोशिका विभाजन और कोशिका वृद्धि</label><br>
+<label><input type="radio" name="q1" value="c"> केवल भोजन ग्रहण</label><br>
+<label><input type="radio" name="q1" value="d"> केवल श्वसन</label><br>
+
+<p>2. निम्न में से कौन-सा जीवित प्राणियों का गुण है?</p>
+<label><input type="radio" name="q2" value="a"> वृद्धि</label><br>
+<label><input type="radio" name="q2" value="b"> प्रजनन</label><br>
+<label><input type="radio" name="q2" value="c"> उपापचय</label><br>
+<label><input type="radio" name="q2" value="d"> ये सभी</label><br>
+
+<p>3. वर्गिकी (Taxonomy) में किसका अध्ययन होता है?</p>
+<label><input type="radio" name="q3" value="a"> पहचान, नामकरण और वर्गीकरण</label><br>
+<label><input type="radio" name="q3" value="b"> केवल श्वसन</label><br>
+<label><input type="radio" name="q3" value="c"> केवल प्रजनन</label><br>
+<label><input type="radio" name="q3" value="d"> केवल पोषण</label><br>
+
+<p>4. द्विनाम पद्धति किसने दी थी?</p>
+<label><input type="radio" name="q4" value="a"> डार्विन</label><br>
+<label><input type="radio" name="q4" value="b"> अरस्तू</label><br>
+<label><input type="radio" name="q4" value="c"> कैरोलस लिनियस</label><br>
+<label><input type="radio" name="q4" value="d"> मेंडल</label><br>
+
+<p>5. वैज्ञानिक नाम में पहला शब्द क्या बताता है?</p>
+<label><input type="radio" name="q5" value="a"> जाति</label><br>
+<label><input type="radio" name="q5" value="b"> वंश</label><br>
+<label><input type="radio" name="q5" value="c"> कुल</label><br>
+<label><input type="radio" name="q5" value="d"> गण</label><br>
+
+<p>6. वर्गिकी की सबसे छोटी मूल इकाई कौन-सी है?</p>
+<label><input type="radio" name="q6" value="a"> जगत</label><br>
+<label><input type="radio" name="q6" value="b"> वर्ग</label><br>
+<label><input type="radio" name="q6" value="c"> वंश</label><br>
+<label><input type="radio" name="q6" value="d"> जाति</label><br>
+
+<p>7. जीवों की पहचान और नामकरण में किस पुस्तक का उपयोग किया जाता है?</p>
+<label><input type="radio" name="q7" value="a"> फ्लोरा</label><br>
+<label><input type="radio" name="q7" value="b"> मैनुअल</label><br>
+<label><input type="radio" name="q7" value="c"> मोनोग्राफ</label><br>
+<label><input type="radio" name="q7" value="d"> ये सभी</label><br>
+
+<p>8. संग्रहालयों में जीवों के नमूने किस रूप में रखे जा सकते हैं?</p>
+<label><input type="radio" name="q8" value="a"> परिरक्षित नमूने</label><br>
+<label><input type="radio" name="q8" value="b"> केवल जीवित पौधे</label><br>
+<label><input type="radio" name="q8" value="c"> केवल बीज</label><br>
+<label><input type="radio" name="q8" value="d"> केवल मिट्टी</label><br>
+
+<p>9. वनस्पति उद्यान में मुख्यतः क्या रखा जाता है?</p>
+<label><input type="radio" name="q9" value="a"> चट्टानें</label><br>
+<label><input type="radio" name="q9" value="b"> जीवित पौधे</label><br>
+<label><input type="radio" name="q9" value="c"> जीवाश्म</label><br>
+<label><input type="radio" name="q9" value="d"> केवल जानवर</label><br>
+
+<p>10. जीवों के वैज्ञानिक नाम सामान्यतः किस भाषा में होते हैं?</p>
+<label><input type="radio" name="q10" value="a"> हिंदी</label><br>
+<label><input type="radio" name="q10" value="b"> फ्रेंच</label><br>
+<label><input type="radio" name="q10" value="c"> लैटिन या लैटिनीकरण किए गए शब्द</label><br>
+<label><input type="radio" name="q10" value="d"> संस्कृत</label><br>
+
+<br>
+<button type="button" onclick="checkChapterTest()">Submit Test</button>
+</form>
+
+<h3 id="testResult"></h3>
+</div>
+
+<script>
+function checkChapterTest(){
+const answers={
+q1:"b",q2:"d",q3:"a",q4:"c",q5:"b",
+q6:"d",q7:"d",q8:"a",q9:"b",q10:"c"
+};
+let score=0;
+let attempted=0;
+
+for(let q in answers){
+let selected=document.querySelector('input[name="'+q+'"]:checked');
+if(selected){
+attempted++;
+if(selected.value===answers[q]) score++;
+}
+}
+
+document.getElementById("testResult").innerHTML=
+"आपका स्कोर: "+score+"/10<br>"+
+"हल किए गए प्रश्न: "+attempted+"/10<br>"+
+"गलत या छोड़े गए प्रश्न: "+(10-score);
+}
+</script>
+  
 </body>
 </html>
