@@ -376,5 +376,37 @@ function start(i){
  }
  html+="</div>";
  });
- document.getElementById("questions").innerHTML=html;
- document.
+   document.getElementById("result").innerHTML="";
+}
+
+function submitTest(){
+  let score=0;
+  let review="";
+
+  data[current].forEach((line,j)=>{
+    let p=line.split("~");
+    let chosen=document.querySelector('input[name="q'+j+'"]:checked');
+
+    if(chosen){
+      if(chosen.value===p[5]){
+        score+=4;
+      }else{
+        score-=1;
+      }
+    }
+
+    let correct=p[5];
+    review+=`<p>Q${j+1}. सही उत्तर: ${correct}. ${p["ABCD".indexOf(correct)+1]}</p>`;
+  });
+
+  document.getElementById("result").innerHTML=
+    `<h3>आपका स्कोर: ${score}/80</h3>${review}`;
+}
+
+function back(){
+  document.getElementById("test").style.display="none";
+  document.getElementById("chapters").parentElement.style.display="block";
+}
+</script>
+</body>
+</html>
