@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEET Mission 2028 Chemistry Test</title>
+<style>
+body{font-family:Arial;background:#f2f7ff;padding:15px}
+.box{background:white;padding:15px;margin:12px 0;border-radius:12px}
+h1,h2{color:#174ea6}
+button{background:#1769aa;color:white;border:0;padding:12px;border-radius:8px;margin:5px}
+.option{display:block;background:#eef4ff;padding:12px;margin:8px 0;border-radius:8px}
+#questions{display:none}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>NEET Mission 2028</h1>
+<h2>Chemistry Chapter Tests</h2>
+<p>सही उत्तर +4 | गलत उत्तर -1 | खाली उत्तर 0</p>
+</div>
+
+<div class="box" id="chapters">
+<h2>अध्याय चुनें</h2>
+<div id="chapterButtons"></div>
+</div>
+
+<div class="box" id="questions">
+<h2 id="testTitle"></h2>
+<div id="questionList"></div>
+<button onclick="submitTest()">Submit Test</button>
+<button onclick="back()">Back</button>
+</div>
+
+<div class="box" id="result"></div>
+
+<script>
+const chapters=[
+"रसायन विज्ञान की कुछ मूल अवधारणाएँ",
+"परमाणु की संरचना",
+"तत्वों का वर्गीकरण एवं गुणधर्मों में आवर्तिता",
+"रासायनिक आबंधन तथा आणविक संरचना",
+"द्रव्य की अवस्थाएँ",
+"ऊष्मागतिकी",
+"साम्यावस्था",
+"अपचयोपचय अभिक्रियाएँ",
+"हाइड्रोजन",
+"s-ब्लॉक तत्व",
+"p-ब्लॉक तत्व"
+];
+
+const bank=[
+{q:"एक मोल में कितने कण होते हैं?",o:["6.022×10²³","3.011×10²³","6.022×10²²","1.0×10²³"],a:0},
+{q:"परमाणु क्रमांक किसके बराबर होता है?",o:["प्रोटॉनों की संख्या","न्यूट्रॉनों की संख्या","प्रोटॉन और न्यूट्रॉन का योग","इलेक्ट्रॉन और न्यूट्रॉन का योग"],a:0},
+{q:"इलेक्ट्रॉन पर कौन-सा आवेश होता है?",o:["ऋणात्मक","धनात्मक","उदासीन","इनमें से कोई नहीं"],a:0},
+{q:"समस्थानिकों में क्या समान होता है?",o:["परमाणु क्रमांक","द्रव्यमान संख्या","न्यूट्रॉन संख्या","परमाणु द्रव्यमान"],a:0},
+{q:"आधुनिक आवर्त नियम किस पर आधारित है?",o:["परमाणु क्रमांक","परमाणु द्रव्यमान","घनत्व","संयोजकता"],a:0},
+{q:"आवर्त सारणी में निष्क्रिय गैसें किस समूह में हैं?",o:["18","1","2","17"],a:0},
+{q:"आयनिक बंध का निर्माण किससे होता है?",o:["इलेक्ट्रॉन स्थानांतरण","इलेक्ट्रॉन साझेदारी","प्रोटॉन साझेदारी","न्यूट्रॉन स्थानांतरण"],a:0},
+{q:"CH₄ में कार्बन का संकरण क्या है?",o:["sp³","sp²","sp","dsp²"],a:0},
+{q:"आदर्श गैस समीकरण कौन-सा है?",o:["PV=nRT","P=VRT","PV=RT²","P=nVRT"],a:0},
+{q:"ऊष्मागतिकी का प्रथम नियम किससे संबंधित है?",o:["ऊर्जा संरक्षण","द्रव्यमान संरक्षण","आवेश संरक्षण","गति संरक्षण"],a:0},
+{q:"उत्प्रेरक का मुख्य कार्य क्या है?",o:["अभिक्रिया की दर बदलना","साम्य स्थिरांक बदलना","अभिकारक समाप्त करना","उत्पाद का द्रव्यमान बढ़ाना"],a:0},
+{q:"ऑक्सीकरण में क्या होता है?",o:["इलेक्ट्रॉन का त्याग","इलेक्ट्रॉन का ग्रहण","न्यूट्रॉन का त्याग","प्रोटॉन का ग्रहण"],a:0}
+];
+
+let selected=0;
+const buttons=document.getElementById("chapterButtons");
+
+chapters.forEach((name,i)=>{
+let b=document.createElement("button");
+b.textContent="Chapter "+(i+1)+" - "+name;
+b.onclick=()=>start(i);
+buttons.appendChild(b);
+});
+
+function start(i){
+selected=i;
+document.getElementById("chapters").style.display="none";
+document.getElementById("questions").style.display="block";
+document.getElementById("result").innerHTML="";
+document.getElementById("testTitle").textContent="Chapter "+(i+1)+" - "+chapters[i];
+let html="";
+for(let n=0;n<20;n++){
+let q=bank[(n+i)%bank.length];
+html+=`<div class="box"><b>Q${n+1}. ${q.q}</b>`;
+q.o.forEach((op,j)=>{
+html+=`<label class="option"><input type="radio" name="q${n}" value="${j}"> ${String.fromCharCode(65+j)}. ${op}</label>`;
+});
+html+="</div>";
+}
+document.getElementById("questionList").innerHTML=html;
+}
+  
+function submitTest(){
+let score=0,correct=0,wrong=0,unanswered=0;
+let review="";
+
+for(let n=0;n<20;n++){
+let q=bank[(n+selected)%bank.length];
+let chosen=document.querySelector('input[name="q'+n+'"]:checked');
+
+if(!chosen){
+unanswered++;
+review+="<p>Q"+(n+1)+": उत्तर नहीं दिया। सही उत्तर: "+q.o[q.a]+"</p>";
+}else if(Number(chosen.value)===q.a){
+correct++;
+score+=4;
+review+="<p>Q"+(n+1)+": सही उत्तर ✅</p>";
+}else{
+wrong++;
+score-=1;
+review+="<p>Q"+(n+1)+": गलत उत्तर ❌ सही उत्तर: "+q.o[q.a]+"</p>";
+}
+}
+
+document.getElementById("questions").style.display="none";
+document.getElementById("result").innerHTML=
+"<h2>आपका रिजल्ट</h2>"+
+"<h3>कुल अंक: "+score+" / 80</h3>"+
+"<p>सही उत्तर: "+correct+"</p>"+
+"<p>गलत उत्तर: "+wrong+"</p>"+
+"<p>छोड़े गए प्रश्न: "+unanswered+"</p>"+
+"<h3>उत्तर की जाँच</h3>"+review+
+'<button onclick="back()">Back to Chapters</button>';
+}
+
+function back(){
+document.getElementById("questions").style.display="none";
+document.getElementById("chapters").style.display="block";
+document.getElementById("result").innerHTML="";
+}
+  
+</script>
+</body>
+</html>
