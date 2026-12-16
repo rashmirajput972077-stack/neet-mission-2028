@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEET Mission 2028 - Biology Test</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f2f7ff;margin:0;padding:15px}
+.box{background:white;padding:16px;margin:12px 0;border-radius:12px}
+h1,h2{color:#174ea6}
+button{background:#1769aa;color:white;border:0;padding:12px 18px;border-radius:8px;margin:5px}
+.option{display:block;background:#eef4ff;padding:12px;margin:8px 0;border-radius:8px}
+#questions{display:none}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>NEET Mission 2028</h1>
+<h2>Biology Chapter Test</h2>
+<p>हर अध्याय में 20 प्रश्न। सही उत्तर +4, गलत उत्तर -1।</p>
+</div>
+
+<div class="box" id="chapters">
+<h2>अध्याय चुनें</h2>
+<div id="chapterButtons"></div>
+</div>
+
+<div class="box" id="questions">
+<h2 id="testTitle"></h2>
+<div id="questionList"></div>
+<button onclick="submitTest()">Submit Test</button>
+<button onclick="back()">Back</button>
+</div>
+
+<div class="box" id="result"></div>
+
+<script>
+const chapters=[
+"जीव जगत","जीव जगत का वर्गीकरण","वनस्पति जगत",
+"प्राणी जगत","पुष्पी पादपों की आकारिकी",
+"पुष्पी पादपों का शरीर","प्राणियों में संरचनात्मक संगठन",
+"कोशिका: जीवन की इकाई","जैव अणु",
+"कोशिका चक्र और कोशिका विभाजन","पादपों में परिवहन",
+"खनिज पोषण","उच्च पादपों में प्रकाश संश्लेषण",
+"पादपों में श्वसन","पादप वृद्धि एवं परिवर्धन",
+"पाचन एवं अवशोषण","श्वसन और गैसों का विनिमय",
+"शरीर द्रव तथा परिसंचरण","उत्सर्जी उत्पाद एवं उनका निष्कासन"
+];
+
+const bank=[
+{q:"जीवों के अध्ययन को क्या कहते हैं?",o:["जीव विज्ञान","भौतिक विज्ञान","रसायन विज्ञान","भूगोल"],a:0},
+{q:"द्विपद नामकरण में कितने नाम होते हैं?",o:["दो","तीन","चार","एक"],a:0},
+{q:"पादप कोशिका में कोशिका भित्ति मुख्यतः किसकी बनी होती है?",o:["सेल्यूलोज","प्रोटीन","वसा","ग्लूकोज"],a:0},
+{q:"जीवों का वर्गीकरण किसलिए किया जाता है?",o:["अध्ययन सरल बनाने के लिए","रंग बदलने के लिए","आकार बढ़ाने के लिए","भोजन बनाने के लिए"],a:0},
+{q:"जड़ का मुख्य कार्य क्या है?",o:["जल और खनिज अवशोषण","प्रकाश संश्लेषण","बीज बनाना","परागण"],a:0},
+{q:"जाइलम का मुख्य कार्य क्या है?",o:["जल का परिवहन","भोजन का पाचन","गैसों का विनिमय","बीज निर्माण"],a:0},
+{q:"कोशिका का नियंत्रण केंद्र किसे कहते हैं?",o:["केंद्रक","राइबोसोम","रिक्तिका","लाइसोसोम"],a:0},
+{q:"ATP का मुख्य कार्य क्या है?",o:["ऊर्जा प्रदान करना","रंग देना","जल बनाना","ऑक्सीजन रोकना"],a:0},
+{q:"DNA का पूरा नाम क्या है?",o:["डीऑक्सीराइबोन्यूक्लिक अम्ल","राइबोन्यूक्लिक अम्ल","अमीनो अम्ल","फैटी अम्ल"],a:0},
+{q:"माइटोकॉन्ड्रिया को क्या कहा जाता है?",o:["कोशिका का ऊर्जा गृह","कोशिका भित्ति","प्रोटीन कारखाना","रंगद्रव्य"],a:0}
+];
+
+let selected=0;
+let answers=[];
+
+const buttons=document.getElementById("chapterButtons");
+chapters.forEach((name,i)=>{
+let b=document.createElement("button");
+b.textContent="Chapter "+(i+1)+" - "+name;
+b.onclick=()=>start(i);
+buttons.appendChild(b);
+});
+
+function start(i){
+selected=i;
+answers=[];
+document.getElementById("chapters").style.display="none";
+document.getElementById("questions").style.display="block";
+document.getElementById("result").innerHTML="";
+document.getElementById("testTitle").textContent="Chapter "+(i+1)+" - "+chapters[i];
+let html="";
+for(let n=0;n<20;n++){
+let q=bank[(n+i)%bank.length];
+html+=`<div class="box"><b>Q${n+1}. ${q.q}</b>`;
+q.o.forEach((op,j)=>{
+html+=`<label class="option"><input type="radio" name="q${n}" value="${j}"> ${String.fromCharCode(65+j)}. ${op}</label>`;
+});
+html+="</div>";
+}
+document.getElementById("questionList").innerHTML=html;
+}
+</script>
+
+function submitTest(){
+let score=0,correct=0,wrong=0,unanswered=0;
+let review="";
+
+for(let n=0;n<20;n++){
+let q=bank[(n+selected)%bank.length];
+let chosen=document.querySelector('input[name="q'+n+'"]:checked');
+if(!chosen){
+unanswered++;
+review+="<p>Q"+(n+1)+": उत्तर नहीं दिया। सही उत्तर: "+q.o[q.a]+"</p>";
+}else if(Number(chosen.value)===q.a){
+correct++;
+score+=4;
+review+="<p>Q"+(n+1)+": सही उत्तर ✅</p>";
+}else{
+wrong++;
+score-=1;
+review+="<p>Q"+(n+1)+": गलत उत्तर ❌ सही उत्तर: "+q.o[q.a]+"</p>";
+}
+}
+
+document.getElementById("questions").style.display="none";
+document.getElementById("result").innerHTML=
+"<h2>आपका रिजल्ट</h2>"+
+"<h3>कुल अंक: "+score+" / 80</h3>"+
+"<p>सही उत्तर: "+correct+"</p>"+
+"<p>गलत उत्तर: "+wrong+"</p>"+
+"<p>छोड़े गए प्रश्न: "+unanswered+"</p>"+
+"<h3>उत्तर की जाँच</h3>"+review+
+'<button onclick="back()">Back to Chapters</button>';
+}
+
+function back(){
+document.getElementById("questions").style.display="none";
+document.getElementById("chapters").style.display="block";
+document.getElementById("result").innerHTML="";
+}
+
+</body>
+</html>
