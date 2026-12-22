@@ -119,7 +119,19 @@ style="text-align:center; padding:15px;">
        alt="NEET Mission 2028 Logo"
        style="width:180px; max-width:80%;">
 </div>
-
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js")
+      .then(function () {
+        console.log("NEET Mission App Ready");
+      })
+      .catch(function (error) {
+        console.log("Service Worker Error:", error);
+      });
+  });
+}
+</script>
 </body>
 </html>
 
